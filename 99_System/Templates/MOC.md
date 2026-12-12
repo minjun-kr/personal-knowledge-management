@@ -3,7 +3,6 @@ type: moc
 created: {{date}}
 tags: [moc]
 ---
-
 # {{title}}
 
 ## 이 주제는

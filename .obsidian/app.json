@@ -3,5 +3,6 @@
   "newFileFolderPath": "00_Inbox",
   "attachmentFolderPath": "99_System/Attachments",
   "alwaysUpdateLinks": true,
-  "showLineNumber": false
+  "showLineNumber": false,
+  "promptDelete": false
 }
