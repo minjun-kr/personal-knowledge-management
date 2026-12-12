@@ -1,0 +1,14 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "type": "text",
+    "domain": "text",
+    "category": "text",
+    "status": "text",
+    "level": "number",
+    "created": "date",
+    "reviewed": "date"
+  }
+}

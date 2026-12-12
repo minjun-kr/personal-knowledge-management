@@ -1,0 +1,12 @@
+# Obsidian: 기기마다 달라서 충돌만 일으키는 파일
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# 휴지통
+.trash/
+
+# OS 생성 파일
+.DS_Store
+Thumbs.db
+desktop.ini

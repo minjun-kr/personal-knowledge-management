@@ -1,0 +1,6 @@
+{
+  "folder": "50_Daily",
+  "format": "YYYY-MM-DD",
+  "template": "99_System/Templates/Daily.md",
+  "autorun": false
+}
