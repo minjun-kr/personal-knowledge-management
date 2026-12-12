@@ -1,15 +1,12 @@
 ---
 type: daily
-created: {{date}}
+created: "{{date:YYYY-MM-DD}}"
+tags: []
 ---
-# {{date:YYYY-MM-DD dddd}}
+# {{date:YYYY-MM-DD}}
 
-## 📥 오늘 배운 것 / 찾아본 것
-<!-- 짧게라도 다 적기. 나중에 노트로 키울 것엔 #todo -->
+## Ideas & Thoughts
 - 
 
-## 💭 떠오른 생각
+## Questions
 - 
-
-## 🔗 오늘 만들거나 다듬은 노트
-- [[]]
