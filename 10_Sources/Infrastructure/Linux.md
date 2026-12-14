@@ -1,7 +1,6 @@
 **Linux는 컴퓨터의 하드웨어 자원을 관리하고, 소프트웨어가 실행될 수 있는 환경을 제공하는 오픈소스 운영체제 커널(Kernel)이다.**
 
-엄밀하게 말하면 Linux 자체는 운영체제 전체가 아니라 운영체제의 핵심 구성 요소인 커널을 의미한다.
-일반적으로는 Linux 커널을 기반으로 구성된 운영체제 전체를 Linux라고 부른다.
+엄밀히 말하면 Linux 자체는 운영체제 전체가 아니라 운영체제의 핵심 구성 요소인 Kernel을 의미한다.
 
 ## **1. Linux의 탄생과 역사**
 
@@ -22,49 +21,7 @@ Linux는 UNIX의 설계 철학과 인터페이스를 계승하지만, 기존 UNI
 
 ## **2. Linux의 구조**
 
-Linux 운영체제 아키텍처
-
-Application
-
-Spring Boot
-
-PostgreSQL
-
-Nginx
-
-System Libraries & Utilities
-
-glibc · Bash · GNU Coreutils · systemd
-
-User Space (사용자 영역)
-
-System Call Interface
-
-Kernel Space (커널 영역)
-
-## **Linux Kernel**
-
-Process Management
-
-Memory Management
-
-File System
-
-Network Stack
-
-Device Drivers
-
-Security Management
-
-Hardware
-
-CPU
-
-RAM
-
-Disk
-
-NIC
+![[Pasted image 20261214222108.png]]
 
 Linux 운영체제는 크게 Hardware, Kernel Space, User Space로 구분할 수 있다.
 
