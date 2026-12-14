@@ -36,129 +36,79 @@ Linux 운영체제는 크게 Hardware, Kernel Space, User Space로 구분할 수
 
 ## **3. Linux Kernel의 주요 역할**
 
-### **3.1 Process Management (프로세스 관리)**
+### **3.1 Process Management**
 
 실행 중인 프로그램을 관리하고 CPU 자원을 할당한다.
 
 - 프로세스 및 스레드 생성과 종료
-    
 - CPU Scheduling
-    
 - Context Switching
-    
 - 프로세스 간 통신(IPC)
-    
-
-### **3.2 Memory Management (메모리 관리)**
+### **3.2 Memory Management**
 
 물리적 메모리를 효율적으로 관리하고 각 프로세스에 필요한 메모리를 제공한다.
 
 - Virtual Memory
-    
 - Paging
-    
 - Swap
-    
 - Memory Allocation
-    
 - OOM Killer
-    
-
-### **3.3 File System (파일 시스템)**
+### **3.3 File System**
 
 저장 장치에 데이터를 저장하고 접근할 수 있도록 관리한다.
 
 - 파일 및 디렉터리 관리
-    
 - 파일 접근 권한 관리
-    
 - Disk I/O
-    
 - VFS(Virtual File System)
-    
 - ext4, XFS, Btrfs 등의 파일 시스템 지원
-    
 
-### **3.4 Network Management (네트워크 관리)**
+### **3.4 Network Management**
 
 컴퓨터 간 데이터 통신을 관리한다.
 
 - TCP/IP 프로토콜 처리
-    
 - Socket 관리
-    
 - Routing
-    
 - Packet Filtering
-    
 - 네트워크 인터페이스 관리
-    
 
-### **3.5 Device Management (장치 관리)**
+### **3.5 Device Management**
 
 소프트웨어가 하드웨어를 사용할 수 있도록 지원한다.
 
 - Device Driver
-    
 - Interrupt 처리
-    
 - Block Device 관리
-    
 - Character Device 관리
-    
 
-### **3.6 Security Management (보안 관리)**
+### **3.6 Security Management**
 
 시스템 자원에 대한 접근을 제어하고 프로세스를 보호한다.
 
 - User 및 Group 권한
-    
 - Access Control
-    
 - SELinux, AppArmor
-    
 - Namespace
-    
 - Capabilities
-    
 
 ## **4. Linux가 동작하는 방식**
 
 예를 들어 Spring Boot 애플리케이션이 파일을 읽는 상황을 생각해 보자.
 
-Spring Boot Application
-
-Java 파일 읽기 코드 실행
-
-JVM / Native Library
-
-운영체제의 파일 읽기 기능 호출
-
-System Call
-
-openat(), read() 등의 시스템 호출
-
-Linux Kernel
-
-접근 권한 확인 및 파일 시스템 처리
-
-Page Cache / Storage
-
-캐시 또는 저장 장치에서 데이터 조회
-
-조회된 데이터는 다시 애플리케이션으로 반환된다.
+![[Pasted image 20261214222447.png]]
 
 애플리케이션은 일반적으로 하드웨어에 직접 접근하지 않는다. Linux 커널에 필요한 작업을 요청하고, 커널이 하드웨어 자원에 대한 접근을 관리한다.
 
 이러한 구조를 통해 여러 프로그램이 동시에 실행되어도 자원을 공유하고 서로의 실행 환경을 보호할 수 있다.
 
-## **5. Linux 배포판(Distribution)**
+## **5. Linux Distribution**
 
 Linux 커널만으로는 일반적인 운영 환경을 구성하기 어렵다. 따라서 커널에 시스템 라이브러리, 패키지 관리자, 시스템 유틸리티 등을 결합하여 사용할 수 있는 운영체제를 만든다.
 
-이를 **Linux Distribution(Distro)**이라고 한다.
+이를 **Linux Distribution(Distro)** 이라고 한다.
 
-대표적인 배포판 계열 분류 (전체 계보는 아님)
+대표적인 배포판 계열
 
 |배포판|특징|주요 활용처|
 |---|---|---|
@@ -190,72 +140,19 @@ Linux 커널만으로는 일반적인 운영 환경을 구성하기 어렵다. �
 
 Linux는 단순한 PC용 운영체제가 아니라 현대 IT 인프라의 핵심 기반 기술이다.
 
-|분야|활용 사례|
-|---|---|
-|Web Server|Nginx, Apache|
-|Application Server|Spring Boot, Node.js|
-|Database Server|Oracle, PostgreSQL, MySQL|
-|Cloud Computing|AWS EC2, GCP, Azure|
-|Container|Docker, Podman|
-|Container Orchestration|Kubernetes|
-|Embedded System|자동차, 공유기, IoT|
-|Mobile|Android|
-|HPC|슈퍼컴퓨터, AI 학습 서버|
+| 분야                      | 활용 사례                     |
+| ----------------------- | ------------------------- |
+| Web Server              | Nginx, Apache             |
+| Application Server      | Spring Boot, Node.js      |
+| Database Server         | Oracle, PostgreSQL, MySQL |
+| Cloud Computing         | AWS EC2, GCP, Azure       |
+| Container               | Docker, Podman            |
+| Container Orchestration | Kubernetes                |
+| Embedded System         | IoT                       |
+| Mobile                  | Android                   |
+| HPC                     | 슈퍼컴퓨터, AI 학습 서버           |
 
-특히 Docker의 프로세스 격리와 자원 제한은 Linux 커널의 Namespace와 Cgroups 같은 기능을 활용한다. 현대적인 인프라 기술을 깊이 이해하려면 Linux에 대한 이해가 선행되어야 한다.
-
-## **8. 인프라 엔지니어 관점의 Linux 학습 순서**
-
-인프라 전문가로 성장하기 위해서는 단순히 Linux 명령어를 암기하기보다 운영체제의 내부 동작 원리를 이해하는 것이 중요하다.
-
-1
-
-**STEP 1. Operating System Fundamentals**
-
-Kernel, Process, Thread, Memory, System Call
-
-2
-
-**STEP 2. Linux Fundamentals**
-
-Shell, 파일 시스템 계층, 명령어, 사용자 및 권한
-
-3
-
-**STEP 3. System Administration**
-
-패키지 관리, systemd, 서비스 관리, 부팅 과정
-
-4
-
-**STEP 4. Storage Management**
-
-Partition, Mount, LVM, RAID, File System
-
-5
-
-**STEP 5. Linux Networking**
-
-TCP/IP, Routing, DNS, Socket, Firewall
-
-6
-
-**STEP 6. System Monitoring & Troubleshooting**
-
-CPU, Memory, Disk I/O, Network I/O, Log 분석
-
-7
-
-**STEP 7. Security & Automation**
-
-SSH, SELinux, Shell Script, Ansible
-
-8
-
-**STEP 8. Advanced Linux**
-
-Namespace, Cgroups, eBPF, Kernel Tuning
-
-현재 회사에서 Rocky Linux를 사용하고 있으므로 실습 환경도 Rocky Linux를 중심으로 구성하면 학습 내용을 실무에 적용하기 좋다. 다만 배포판에 종속된 사용법보다 Linux 자체의 동작 원리를 우선적으로 학습하는 것을 추천한다.
+특히 Docker의 프로세스 격리와 자원 제한은 Linux 커널의 Namespace와 Cgroups 같은 기능을 활용한다.
+현대적인 인프라 기술을 깊이 이해하려면 Linux에 대한 이해가 선행되어야 한다.
 
 **결국 Linux를 공부한다는 것은 컴퓨터의 물리적인 자원을 운영체제가 어떻게 관리하고, 애플리케이션에 어떻게 제공하며, 관리자가 이를 어떻게 제어하는지를 공부하는 것이다.**
